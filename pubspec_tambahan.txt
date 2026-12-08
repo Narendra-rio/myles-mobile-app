@@ -1,0 +1,7 @@
+# Tambahkan di pubspec.yaml (sejajar dengan 'dependencies:' dan 'dev_dependencies:'),
+# lalu jalankan: flutter pub get
+#
+# flutter:
+#   uses-material-design: true
+#   assets:
+#     - assets/images/logo.png
