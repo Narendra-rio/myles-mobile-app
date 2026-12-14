@@ -50,17 +50,22 @@ class BerandaMuridScreen extends StatelessWidget {
     JadwalMuridItem item,
   ) {
     final raw = item.hari.trim();
-    final hurufMatch = RegExp(r'[A-Za-z]+').firstMatch(raw);
-    final hariKata = hurufMatch?.group(0) ?? 'LES';
-    final hariSingkat = hariKata.length >= 3
-        ? hariKata.substring(0, 3).toUpperCase()
-        : hariKata.toUpperCase();
-
     final angkaMatch = RegExp(r'\d+').firstMatch(raw);
-    final angka = angkaMatch?.group(0) ??
-        (item.jamMulai.length >= 2 ? item.jamMulai.substring(0, 2) : '--');
 
-    return (hariSingkat: hariSingkat, angka: angka);
+    return (
+      hariSingkat: item.hariSingkat,
+      angka: angkaMatch?.group(0) ?? item.tanggalSinkron,
+    );
+  }
+
+  List<JadwalMuridItem> _urutkanJadwal(List<JadwalMuridItem> daftar) {
+    final salinan = List<JadwalMuridItem>.from(daftar);
+    salinan.sort((a, b) {
+      final bandingTanggal = a.tanggalTerdekat.compareTo(b.tanggalTerdekat);
+      if (bandingTanggal != 0) return bandingTanggal;
+      return a.jamMulai.compareTo(b.jamMulai);
+    });
+    return salinan;
   }
 
   @override
@@ -68,9 +73,11 @@ class BerandaMuridScreen extends StatelessWidget {
     final avatarColor =
         _avatarPalette[user.avatarColorIndex % _avatarPalette.length];
 
-    final jadwalMendatang = jadwalList.where((j) => !j.isSelesai).toList();
+    final semuaJadwalTerurut = _urutkanJadwal(jadwalList);
+    final jadwalMendatang =
+        semuaJadwalTerurut.where((j) => !j.isSelesai).toList();
     final jadwalUntukTampil =
-        jadwalMendatang.isNotEmpty ? jadwalMendatang : jadwalList;
+        jadwalMendatang.isNotEmpty ? jadwalMendatang : semuaJadwalTerurut;
 
     JadwalMuridItem? jadwalDenganPersiapan;
     for (final j in jadwalUntukTampil) {
@@ -233,7 +240,10 @@ class BerandaMuridScreen extends StatelessWidget {
                             icon: Icons.calendar_today_rounded,
                             count: jadwalList.length,
                             label: 'Jadwal',
-                            onTap: () => _openSemuaJadwal(context),
+                            onTap: () => _openSemuaJadwal(
+                              context,
+                              semuaJadwalTerurut,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 10),
@@ -387,7 +397,10 @@ class BerandaMuridScreen extends StatelessWidget {
                     ),
                   ),
                   GestureDetector(
-                    onTap: () => _openSemuaJadwal(context),
+                    onTap: () => _openSemuaJadwal(
+                      context,
+                      semuaJadwalTerurut,
+                    ),
                     child: const Text(
                       'Lihat Semua',
                       style: TextStyle(
@@ -655,7 +668,7 @@ class BerandaMuridScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${item.mataPelajaran} • ${item.topik}',
+                  item.judulTampilan,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
@@ -666,7 +679,7 @@ class BerandaMuridScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '${item.namaGuru} • ${item.jamMulai} - ${item.jamSelesai} WIB',
+                  '${item.namaGuru} • ${item.jam}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
@@ -700,12 +713,15 @@ class BerandaMuridScreen extends StatelessWidget {
     );
   }
 
-  void _openSemuaJadwal(BuildContext context) {
+  void _openSemuaJadwal(
+    BuildContext context,
+    List<JadwalMuridItem> jadwalTerurut,
+  ) {
     Navigator.push(
       context,
       MaterialPageRoute(
         builder: (_) => _SemuaJadwalMuridScreen(
-          jadwalList: jadwalList,
+          jadwalList: jadwalTerurut,
           parseBadgeTanggal: _parseBadgeTanggal,
         ),
       ),
@@ -844,7 +860,7 @@ class _SemuaJadwalMuridScreen extends StatelessWidget {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          '${item.mataPelajaran} • ${item.topik}',
+                                          item.judulTampilan,
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
                                           style: const TextStyle(
@@ -855,7 +871,7 @@ class _SemuaJadwalMuridScreen extends StatelessWidget {
                                         ),
                                         const SizedBox(height: 4),
                                         Text(
-                                          '${item.namaGuru} • ${item.hari} (${item.jamMulai} - ${item.jamSelesai} WIB)',
+                                          '${item.namaGuru} • ${item.hari} (${item.jam})',
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
                                           style: const TextStyle(

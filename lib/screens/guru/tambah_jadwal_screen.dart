@@ -306,9 +306,9 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
                             const SizedBox(height: 18),
 
                             // 2. Pilih Hari
-                            Row(
+                            const Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: const [
+                              children: [
                                 Text(
                                   'Pilih Hari',
                                   style: TextStyle(
@@ -511,9 +511,9 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
                             const SizedBox(height: 18),
 
                             // 5. Catatan Persiapan (Opsional)
-                            Row(
+                            const Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: const [
+                              children: [
                                 Text(
                                   'Catatan Persiapan (Opsional)',
                                   style: TextStyle(
