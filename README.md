@@ -1,17 +1,27 @@
-# aplikasi_saya
+# MyLes — Aplikasi Manajemen Bimbingan Belajar Privat Berbasis Mobile
 
-A new Flutter project.
+Aplikasi manajemen bimbingan belajar privat satu lawan satu (*one-on-one*) berbasis *mobile* yang mengintegrasikan peran **Guru (Pengajar)** dan **Murid (Pelajar)** menggunakan **Flutter**, **Node.js (Express.js)**, dan **MySQL**.
 
-## Getting Started
+## Identitas Pengembang
+- **Nama:** Narendra Rio Novendi
+- **NIM:** 24051214160
+- **Kelas:** SI 2024 E
+- **Program Studi:** Sistem Informasi, Fakultas Teknik, Universitas Negeri Surabaya (UNESA)
+- **Mata Kuliah:** Pemrograman Aplikasi Bergerak (PAB)
 
-This project is a starting point for a Flutter application.
+## Struktur Repository
+- **Root (`lib/`, `assets/`, `pubspec.yaml`, dll.):** Source code *Frontend* Flutter (Dart)
+- **`backend/`:** Source code *Backend* REST API (Node.js & Express.js)
+- **`database/`:** Script basis data MySQL (`mylesDB.sql`)
 
-A few resources to get you started if this is your first Flutter project:
+## Cara Menjalankan Proyek
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### 1. Setup Database
+1. Nyalakan MySQL (XAMPP/Laragon) dan buat database `myles_db` di phpMyAdmin.
+2. Impor berkas `database/mylesDB.sql`.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### 2. Menjalankan Backend
+```bash
+cd backend
+npm install
+node server.js
